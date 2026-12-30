@@ -22,9 +22,10 @@ Every video opens on something that sounds wrong but is true, proves it, shows t
 - `episodes/<id>/script.json`: lines (`shot`, `text`, `gap`, `fx` = [sound, word it lands on]), title, caption, description, facts.
 - `episodes/<id>/shots.js`: one function per shot id. It builds its scene once and returns `t => {...}`; `at('word')` is when a word is spoken,
   so pictures land on the words. Neighbouring lines with the same shot play as one scene.
-- `engine/kit.js`: lion, trees, leaves, molecules, photons, labels, lights. Add new reusable things here.
+- `engine/kit.js`: lion, trees, leaves, molecules, photons, hummingbird, heart, flowers, labels, lights, `paint` (free 2D drawing on top). Add new reusable things here.
 - 1. `engine/voices.py <id>` records new lines (free). 2. `engine/words.py <id>` listens back, prints anything misread, and times each word.
   3. `engine/sound.py <id>` mixes voice, music and effects. 4. `engine/render.js <id> stills 1,5,20` for check frames; look at every shot.
+     Captions sit at about 73% of the height: keep subjects above that, and labels clear of it.
   5. `engine/render.js <id>` makes `out/<id>/video.mp4` (about 15 minutes in a cloud session with `CHROMIUM=/opt/pw-browsers/chromium`).
 - GitHub renders slowly, so push the finished `video.mp4` as the only file on a branch `renders/<id>`; the workflow posts that one.
 - Workflow `episode` runs daily and posts the next approved video. Workflow `check` says whether Upload-Post is connected, and posts nothing.

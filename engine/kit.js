@@ -45,6 +45,8 @@ export const group=(...a)=>{const g=new T.Group();if(a.length)g.add(...a);return
 const gt=(()=>{const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d'),g=x.createRadialGradient(64,64,0,64,64,64);
   g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.2,'rgba(255,255,255,.55)');g.addColorStop(.5,'rgba(255,255,255,.14)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,128,128);return new T.CanvasTexture(c)})();
 export const glow=(c,s,o=1)=>{const p=new T.Sprite(new T.SpriteMaterial({map:gt,color:c,blending:T.AdditiveBlending,depthWrite:false,opacity:o,toneMapped:false}));p.scale.setScalar(s);return p};
+const dropM=M('#3DB8FF',{roughness:.05,clearcoat:1,emissive:'#0a6fc0',emissiveIntensity:.35});
+export const drop=r=>{const g=new T.SphereGeometry(1,24,20),a=g.attributes.position;for(let i=0;i<a.count;i++){const y=a.getY(i);if(y>0){const k=y<1?(1-y)**.55/Math.max(Math.sqrt(1-y*y),1e-3):0;a.setXYZ(i,a.getX(i)*k,y*1.65,a.getZ(i)*k)}}g.computeVertexNormals();const o=mesh(g,dropM);o.scale.setScalar(r);return o};
 // a photon: bright ball, halo, and a tail that points back along its travel (+Y is forward)
 export function photon(r=.12,c='#FFD93B'){const g=group(ball(r,glowM('#FFF3B0'),null,1),glow(c,r*9,.9));
   const t=mesh(new T.ConeGeometry(r*.85,r*13,16,1,true),new T.MeshBasicMaterial({color:c,transparent:true,opacity:.35,blending:T.AdditiveBlending,depthWrite:false,side:T.DoubleSide}),[0,-r*6.5,0],false);t.rotation.x=Math.PI;g.add(t);g.children[0].castShadow=false;g.tail=t;return g}
@@ -96,6 +98,32 @@ export function lion(){ // sits facing +Z; its feet are at y = -2.75; head centr
     head.rotation.set(nod,turn+Math.sin(t*.9)*.05,tilt+Math.sin(t*1.3)*.03);tail.rotation.y=Math.sin(t*2)*.12;body.scale.y=1+Math.sin(t*2.2)*.012};
   return g}
 const leaves=[];
+// ---------- hummingbird: beak along +X, up is +Y. pose({fly, fold, cold, shut, fluff}) each 0..1
+const plume=(()=>{const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,256,256);for(let r=17;r>=-1;r--)for(let i=-1;i<13;i++){const X=i*21+(r%2?10:0),Y=r*15,g=x.createRadialGradient(X,Y,2,X,Y,15);g.addColorStop(0,'#fff');g.addColorStop(.75,'#e8e8e8');g.addColorStop(1,'#8f8f8f');x.fillStyle=g;x.beginPath();x.arc(X,Y,14,0,7);x.fill()}const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(2,1.6);return t})();
+export function bird(){
+  const irid={roughness:.3,metalness:.25,iridescence:1,iridescenceIOR:1.6,clearcoat:.5,map:plume,bumpMap:plume,bumpScale:.8,envMapIntensity:.9};
+  const m={back:M('#12B886',irid),head:M('#0FA3A0',irid),throat:M('#F0327A',{...irid,emissive:'#7a0030',emissiveIntensity:.25}),belly:M('#FFF6E6',{map:plume,bumpMap:plume,bumpScale:.6,roughness:.7}),wing:M('#2B7A6E',{side:T.DoubleSide,roughness:.4,iridescence:.8}),beak:M('#22262E',{roughness:.3,clearcoat:.6}),eye:M('#120A08',{roughness:.06,clearcoat:1}),lid:M('#0C7F7D',{roughness:.6})},base=Object.fromEntries(Object.entries(m).map(([k,v])=>[k,v.color.clone()])),ice={back:'#7FA9C9',head:'#8DB6D3',throat:'#B7A3C6',belly:'#DCEBF6',wing:'#6F93AE',beak:'#4A5866',eye:'#120A08',lid:'#7C9DB8'};
+  const g=group(),torso=group(),tilt=.92;torso.rotation.z=tilt;const back=ball([.74,.43,.42],m.back),belly=ball([.62,.37,.375],m.belly,[.03,-.1,0]);torso.add(back,belly);g.add(torso);
+  const head=group(ball([.33,.31,.3],m.head),ball([.25,.2,.25],m.throat,[.05,-.17,0]));head.position.set(.5,.72,0);
+  const bk=mesh(new T.CylinderGeometry(.012,.05,1.05,14),m.beak,[.8,-.02,0]);bk.rotation.z=-Math.PI/2;head.add(bk);const eyes=[],lids=[];
+  for(const s of[-1,1]){const e=group(ball(.085,m.eye),ball(.026,glowM('#fff'),[.03,.035,s*.07],1));e.position.set(.14,.05,s*.255);const l=ball([.1,.095,.05],m.lid,[.14,.05,s*.275]);const ln=tube([V(.06,.035,s*.318),V(.14,.005,s*.33),V(.22,.035,s*.312)],.012,m.eye,12);const w=ball([.05,.03,.02],m.belly,[.05,.13,s*.26],1);eyes.push(e);lids.push(l,ln);head.add(e,l,ln,w)}g.add(head);
+  const tail=group();for(let i=0;i<5;i++){const f=leaf(.75,.2,m.wing,{bend:.05,fold:.05,nu:6,nv:12});f.rotation.set((i-2)*.13,Math.PI/2,0,'YXZ');tail.add(f)}tail.position.set(-.42,-.5,0);tail.rotation.z=Math.PI-.72;g.add(tail);
+  const fan=(mm)=>{const w=group();for(let i=0;i<9;i++){const k=i/8,f=leaf(mix(1.35,.62,k),.24,mm,{bend:.04,fold:.06,nu:5,nv:12});f.rotation.set(Math.PI/2,0,-k*1.25-.05,'XYZ');f.position.set(-k*.12,0,0);w.add(f)}return w}; // spreads towards +Z
+  const wings=[-1,1].map(s=>{const p=group();p.position.set(.2,.36,s*.3);const solid=fan(m.wing);p.add(solid);const gm=M('#7FD8CB',{side:T.DoubleSide,transparent:true,opacity:.16,depthWrite:false,roughness:.4}),gh=[0,1,2,3,4].map(()=>{const q=fan(gm);q.traverse(o=>o.castShadow=false);p.add(q);return q});if(s<0)p.scale.z=-1;g.add(p);return{p,solid,gh,s}});
+  const closed=group();for(const s of[-1,1])for(let i=0;i<7;i++){const f=leaf(1.42-i*.1,.27,m.wing,{bend:-.1*s,fold:.05*s,nu:5,nv:14});f.position.set(.42-i*.05,.17-i*.055,s*(.4+i*.012));f.rotation.set(0,s*.1,Math.PI/2+(i-3)*.045);closed.add(f)}torso.add(closed);
+  const feet=group();for(const s of[-1,1])feet.add(tube([V(-.02,-.5,s*.12),V(.02,-.66,s*.12),V(.1,-.74,s*.12)],.022,m.beak,12));g.add(feet);
+  const hm=M('#FF2D45',{emissive:'#ff1030',emissiveIntensity:1.3,roughness:.3,transparent:true,depthTest:false}),hh=heart(.17,hm);hh.position.set(.16,.12,0);hh.renderOrder=6;hh.traverse(o=>o.renderOrder=6);const hg=glow('#ff3048',1.3,.8);hg.material.depthTest=false;hh.add(hg);hh.visible=false;g.add(hh);g.heart=hh;
+  Object.assign(g,{head,wings,torso,tail,m});
+  g.pose=(t,{fly=0,fold=0,cold=0,shut=0,fluff=0,shiver=0}={})=>{for(const k in m)m[k].color.copy(base[k]).lerp(new T.Color(ice[k]),cold);m.throat.emissiveIntensity=.25*(1-cold);
+    const f=1+fluff*.24;torso.scale.set(1+fluff*.03,f,f);head.rotation.z=fold*.5*fluff+Math.sin(t*1.3)*.04*(1-cold);head.position.y=.72-fluff*.03;eyes.forEach(e=>e.visible=shut<.5);lids.forEach(l=>l.visible=shut>=.5);
+    const j=shiver*Math.sin(t*95)*.02;torso.position.set(j,0,j);
+    wings.forEach(w=>{const a=Math.sin(t*41);w.gh.forEach((q,i)=>{q.visible=fly>.5;q.rotation.x=-1.05+i*.5+Math.sin(t*37+i)*.12;q.rotation.y=Math.sin(t*23+i)*.1});
+      w.solid.visible=!fold;w.solid.rotation.set(-a*1.05*fly-.1,0,0)});closed.visible=!!fold;closed.rotation.x=shiver*Math.sin(t*88)*.05;
+    feet.visible=!fly};
+  return g}
+export function heart(r,m){const s=new T.Shape();s.moveTo(0,-1);s.bezierCurveTo(-.35,-.55,-1.1,-.15,-1.05,.45);s.bezierCurveTo(-1,.95,-.3,1.05,0,.5);s.bezierCurveTo(.3,1.05,1,.95,1.05,.45);s.bezierCurveTo(1.1,-.15,.35,-.55,0,-1);const g=new T.ExtrudeGeometry(s,{depth:.35,bevelEnabled:true,bevelThickness:.22,bevelSize:.16,bevelSegments:6,curveSegments:24});g.translate(0,0,-.17);const o=mesh(g,m);o.scale.setScalar(r);return group(o)}
+// trumpet flower, mouth towards -X
+export function trumpet(c='#FF5A3C',c2='#FFB347'){const p=[];for(let i=0;i<=16;i++){const k=i/16;p.push(new T.Vector2(.07+.05*k+.42*k**5,k*1.25))}const g=mesh(new T.LatheGeometry(p,40),M(c,{side:T.DoubleSide,roughness:.45,clearcoat:.3})),o=group(g,ball([.13,.18,.13],M('#3E9A45'),[0,-.03,0]));for(let i=0;i<5;i++){const a=i*1.257,f=leaf(.42,.36,M(c,{side:T.DoubleSide,roughness:.45}),{bend:.6});f.position.set(Math.cos(a)*.42,1.2,Math.sin(a)*.42);f.rotation.order='YXZ';f.rotation.set(1.25,Math.PI/2-a,0);o.add(f)}for(let i=0;i<4;i++)o.add(tube([V(0,.6,0),V(Math.cos(i*1.6)*.06,1.45,Math.sin(i*1.6)*.06)],.014,M(c2),10));const w=group(o);o.rotation.z=Math.PI/2;w.f=o;return w}
 // ---------- backgrounds
 export function sky(...stops){const c=document.createElement('canvas');c.width=16;c.height=512;const x=c.getContext('2d'),g=x.createLinearGradient(0,0,0,512);stops.forEach((s,i)=>g.addColorStop(i/(stops.length-1),s));x.fillStyle=g;x.fillRect(0,0,16,512);const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;return t}
 export function stars(n=500,r=60){const p=[],c=[];for(let i=0;i<n;i++){const v=V(rnd(i)-.5,rnd(i+900)-.5,rnd(i+1800)-.5).normalize().multiplyScalar(r);p.push(v.x,v.y,v.z);const b=.4+rnd(i+77)*.6;c.push(b,b,b)}const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.setAttribute('color',new T.Float32BufferAttribute(c,3));return new T.Points(g,new T.PointsMaterial({size:4,sizeAttenuation:false,vertexColors:true,map:gt,transparent:true,depthWrite:false}))}
@@ -104,5 +132,6 @@ export const look=(p,q,f=36)=>{cam.fov=f;cam.position.set(...p);cam.up.set(0,1,0
 export const light=(p,k=2.2,c='#fff0d8',e=.55,r=.8,rc='#bfe8ff')=>{key.position.set(...p);key.intensity=k;key.color.set(c);rim.position.set(-p[0],p[1]*.6,-Math.abs(p[2]));rim.intensity=r;rim.color.set(rc);S.environmentIntensity=e};
 export const ui=[];   // drawn after the 3D picture
 export const tag=(o,text,{k=1,dx=0,dy=-90,c='#0b3b30',bg='#fff',size=46}={})=>{if(k<=0)return;const v=(o.isVector3?o.clone():o.getWorldPosition(V(0,0,0))).project(cam);ui.push({x:(v.x+1)*W/2+dx,y:(1-v.y)*H/2+dy,text,k,c,bg,size,ax:(v.x+1)*W/2,ay:(1-v.y)*H/2})};
+export const paint=fn=>ui.push({fn});   // fn(ctx) draws anything else on top
 export const big=(text,y,{k=1,size=150,c='#fff',s='#07342c'}={})=>{if(k>0)ui.push({big:1,x:W/2,y,text,k,size,c,s})};
 export {T};

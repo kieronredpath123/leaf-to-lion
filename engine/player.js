@@ -17,7 +17,7 @@ window.DUR=shots.at(-1).end;
 const O=document.getElementById('o').getContext('2d');
 const text=(s,x,y,font,fill,stroke,lw)=>{O.font=font;O.textAlign='center';O.textBaseline='middle';O.lineJoin='round';if(stroke){O.strokeStyle=stroke;O.lineWidth=lw;O.strokeText(s,x,y)}O.fillStyle=fill;O.fillText(s,x,y)};
 window.draw=g=>{const i=Math.max(0,shots.findLastIndex(s=>g>=s.a-.05)),s=shots[i],t=Math.max(0,g-s.a);shots.forEach(q=>q.g.visible=q==s);ui.length=0;s.play(t,t/(s.end-s.a));R.render(S,cam);O.globalAlpha=1;O.drawImage(R.domElement,0,0);
-  for(const u of ui){const k=pop(u.k);O.save();O.globalAlpha=kit.cl(u.k*3);if(u.big){O.translate(u.x,u.y);O.scale(k,k);text(u.text,0,0,`700 ${u.size}px ${F}`,u.c,u.s,u.size*.2)}
+  for(const u of ui){if(u.fn){O.save();u.fn(O);O.restore();continue}const k=pop(u.k);O.save();O.globalAlpha=kit.cl(u.k*3);if(u.big){O.translate(u.x,u.y);O.scale(k,k);text(u.text,0,0,`700 ${u.size}px ${F}`,u.c,u.s,u.size*.2)}
     else{O.font=`600 ${u.size}px ${F}`;const w=O.measureText(u.text).width+u.size*1.1,h=u.size*1.55,x=kit.cl(u.x,w/2+24,W-w/2-24);O.translate(x,u.y);O.scale(k,k);O.shadowColor='#0005';O.shadowBlur=18;O.shadowOffsetY=6;O.fillStyle=u.bg;O.beginPath();O.roundRect(-w/2,-h/2,w,h,h/2);O.fill();O.shadowColor='transparent';text(u.text,0,2,`600 ${u.size}px ${F}`,u.c)}O.restore()}
   if(EP.flash?.includes(s.id)&&t<.14){O.fillStyle=`rgba(255,250,220,${.55*(1-t/.14)})`;O.fillRect(0,0,1080,1920)}
   const c=caps.findLast(c=>g>=c.a);if(c&&g<c.end){O.font=`700 96px ${F}`;const w=c.w.map(w=>w.x),sp=26,ws=w.map(x=>O.measureText(x).width),tw=ws.reduce((a,b)=>a+b,0)+sp*(w.length-1),k=Math.min(1,960/tw)*(1+.1*(1-ez((g-c.a)/.12)));
