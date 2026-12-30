@@ -14,5 +14,5 @@ jobs:
       - run: python engine/post.py check
         env:
           UPLOAD_POST_API_KEY: ${{ secrets.UPLOAD_POST_API_KEY }}
-          UPLOAD_POST_USER: ${{ vars.UPLOAD_POST_USER }}
+          UPLOAD_POST_USER: ${{ vars.UPLOAD_POST_USER || secrets.UPLOAD_POST_USER || 'leaftolion' }}
           PLATFORMS: ${{ vars.PLATFORMS }}

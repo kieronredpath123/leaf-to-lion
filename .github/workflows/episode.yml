@@ -68,7 +68,7 @@ jobs:
         env:
           EP: ${{ steps.pick.outputs.ep }}
           UPLOAD_POST_API_KEY: ${{ secrets.UPLOAD_POST_API_KEY }}
-          UPLOAD_POST_USER: ${{ vars.UPLOAD_POST_USER }}
+          UPLOAD_POST_USER: ${{ vars.UPLOAD_POST_USER || secrets.UPLOAD_POST_USER || 'leaftolion' }}
         run: python engine/post.py send "$EP"
       - name: Save the post log
         if: always() && (github.event_name == 'schedule' || inputs.post) && steps.pick.outputs.ep != ''
