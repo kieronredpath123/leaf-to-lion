@@ -1,0 +1,4 @@
+# only for recording new lines (needs its own virtual environment: it pins old library versions)
+chatterbox-tts
+soundfile
+setuptools<81

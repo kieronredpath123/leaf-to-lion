@@ -1,0 +1,36 @@
+# Leaf to Lion
+
+Animated shorts about how nature works: plants, animals, evolution. Its own YouTube channel (@leaftolion), TikTok later. Owner: Kieron.
+Separate from FinShorts and Clive: never share their Upload-Post profiles, scripts or state.
+
+## The show
+One question about the natural world per video, answered by showing it happen in 3D. The mascot is a lion with a mane of leaves,
+who watches, reacts and never speaks. The narrator is a warm, plain-speaking voice with no name and no claimed expertise.
+Every video opens on something that sounds wrong but is true, proves it, shows the mechanism, and ends on a line that changes how you see something ordinary.
+
+## Rules
+- Kieron sees every finished video before it goes out. Only when he says yes, turn `"approved": false` into `true` in its `script.json`.
+- One video a day at most, public at 18:00 UK (Kieron, 30 Dec 2026).
+- Check every fact against a good source and list it under `facts`. If a simplification would mislead, say it properly or leave it out.
+- Over 61 seconds. First line 10 words or fewer. Short sentences. Plain words; a technical term only when the picture explains it.
+- Every video needs a different story, different scenes and a different ending: YouTube won't pay for repeated or templated ones.
+- Original scenes only: no stock footage, no copied characters, no real people's faces or voices.
+- Exactly 5 hashtags. `yt_title` has no hashtags. Videos carry the AI label.
+- This repo is public (free Actions): no keys, emails or private details in files or logs.
+
+## How it works
+- `episodes/<id>/script.json`: lines (`shot`, `text`, `gap`, `fx` = [sound, word it lands on]), title, caption, description, facts.
+- `episodes/<id>/shots.js`: one function per shot id. It builds its scene once and returns `t => {...}`; `at('word')` is when a word is spoken,
+  so pictures land on the words. Neighbouring lines with the same shot play as one scene.
+- `engine/kit.js`: lion, trees, leaves, molecules, photons, labels, lights. Add new reusable things here.
+- 1. `engine/voices.py <id>` records new lines (free). 2. `engine/words.py <id>` listens back, prints anything misread, and times each word.
+  3. `engine/sound.py <id>` mixes voice, music and effects. 4. `engine/render.js <id> stills 1,5,20` for check frames; look at every shot.
+  5. `engine/render.js <id>` makes `out/<id>/video.mp4` (about 15 minutes in a cloud session with `CHROMIUM=/opt/pw-browsers/chromium`).
+- GitHub renders slowly, so push the finished `video.mp4` as the only file on a branch `renders/<id>`; the workflow posts that one.
+- Workflow `episode` runs daily and posts the next approved video. Workflow `check` says whether Upload-Post is connected, and posts nothing.
+- `engine/art/`: Blender scripts (`pip install bpy`) behind the profile picture, banner and `assets/lion.glb`.
+
+## Setup
+`npm ci`, `pip install -r requirements.txt`, ffmpeg. Recording: `requirements-voices.txt` in its own virtual environment; `faster-whisper` for `words.py`.
+Secret `UPLOAD_POST_API_KEY`; variables `UPLOAD_POST_USER` (this channel's profile), optional `PLATFORMS` (default `youtube`; make it
+`tiktok,youtube` once TikTok is connected) and `POSTING_ENABLED` (`false` stops posting).

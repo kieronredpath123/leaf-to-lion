@@ -1,0 +1,80 @@
+name: episode
+# By hand: renders the episode you name and keeps the MP4 as an artifact. Posts it only if "post" is ticked and it is approved.
+# Daily: renders and posts the next approved episode. Set the repo variable POSTING_ENABLED to "false" to stop it.
+on:
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: "Episode folder to render, e.g. 001-made-of-air"
+        required: true
+      post:
+        description: "Also post it (only works on approved episodes)"
+        type: boolean
+        default: false
+      public_at:
+        description: "UK time YouTube makes it public today, e.g. 18:00; empty = straight away"
+        default: ""
+  schedule:
+    - cron: "40 9 * * *"    # YouTube: uploaded in the morning, before Upload-Post's shared YouTube limit fills up; public at 18:00 UK
+    - cron: "35 16 * * *"   # second try the same day if the morning upload failed, and TikTok once it's connected
+permissions:
+  contents: write
+concurrency:
+  group: episode
+  cancel-in-progress: false
+jobs:
+  episode:
+    if: github.event_name == 'workflow_dispatch' || vars.POSTING_ENABLED != 'false'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      ASKED: ${{ inputs.episode }}
+      PLATFORMS: ${{ vars.PLATFORMS }}
+      ONLY: ${{ github.event.schedule == '40 9 * * *' && 'youtube' || '' }}
+      PUBLIC_AT: ${{ inputs.public_at || (github.event_name == 'schedule' && '18:00') || '' }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install -r requirements.txt
+      - name: Choose the episode
+        id: pick
+        run: |
+          ep="${ASKED:-$(python engine/post.py next)}"
+          case "$ep" in *[!a-z0-9-]*) echo "bad episode name"; exit 1;; esac
+          echo "ep=$ep" >> "$GITHUB_OUTPUT"
+      - name: Use the finished video if there is one
+        id: ready
+        if: steps.pick.outputs.ep != ''
+        env: { EP: "${{ steps.pick.outputs.ep }}" }
+        run: |
+          mkdir -p "out/$EP"
+          if git fetch -q --depth 1 origin "renders/$EP" && git show "FETCH_HEAD:video.mp4" > "out/$EP/video.mp4"; then echo "yes=1" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/setup-node@v5
+        if: steps.pick.outputs.ep != '' && steps.ready.outputs.yes != '1'
+        with: { node-version: 22, cache: npm }
+      - name: Render
+        if: steps.pick.outputs.ep != '' && steps.ready.outputs.yes != '1'
+        env: { EP: "${{ steps.pick.outputs.ep }}" }
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          npm ci && npx playwright install --with-deps chromium
+          python engine/sound.py "$EP" && node engine/render.js "$EP"
+      - uses: actions/upload-artifact@v5
+        if: steps.pick.outputs.ep != ''
+        with: { name: "${{ steps.pick.outputs.ep }}", path: "out/*/video.mp4", retention-days: 14 }
+      - name: Post
+        if: (github.event_name == 'schedule' || inputs.post) && steps.pick.outputs.ep != ''
+        env:
+          EP: ${{ steps.pick.outputs.ep }}
+          UPLOAD_POST_API_KEY: ${{ secrets.UPLOAD_POST_API_KEY }}
+          UPLOAD_POST_USER: ${{ vars.UPLOAD_POST_USER }}
+        run: python engine/post.py send "$EP"
+      - name: Save the post log
+        if: always() && (github.event_name == 'schedule' || inputs.post) && steps.pick.outputs.ep != ''
+        run: |
+          [ -f posted.json ] || exit 0
+          git config user.name leaf-bot
+          git config user.email leaf-bot@users.noreply.github.com
+          git add posted.json && git diff --cached --quiet && exit 0
+          git commit -m "posted: ${{ steps.pick.outputs.ep }}" && git pull --rebase && git push
