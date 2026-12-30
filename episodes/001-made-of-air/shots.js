@@ -41,7 +41,7 @@ scale(g,{at,line}){
   s.position.y=1.2;L.scale.setScalar(.5);L.position.set(-1.75,1.38,1.5);const q=line(1),a=at('seventy-four'),b=at('fifty-seven');
   return t=>{S.background=bg;light([-5,10,7],2.3);const y=ramp(t,0,1.7),k=mix(.3,1,ez(y));s.scale.setScalar(k);s.leaves(1,t);
     const h=ez(ramp(t,q-.1,q+.3));L.rotation.y=mix(.5,.75,h);L.pose(t,{nod:-.3*h,tilt:.18*h,turn:.2*h});
-    look([mix(.8,-.5,t/8.5),3.3+h*.2,mix(17,15.2,ez(t/8.5))],[0,1.75,0]);
+    look([mix(.5,-.8,cl(t/8.5)),3.3+h*.2,mix(17,15.6,ez(t/8.5))],[-.3,1.75,0]);
     big(`Year ${Math.min(5,1+Math.floor(y*5))}`,300,{k:ramp(t,0,.2)*(1-ramp(t,a-.45,a-.25)),size:130});
     big(`+${Math.round(74*out(ramp(t,a-.1,a+.6)))} kg`,290,{k:ramp(t,a-.15,a+.1)*(1-ramp(t,q-.2,q)),size:170,c:'#FFE05A'});
     tag(V(0,.6,1.2),'Soil: −57 g',{k:ramp(t,b-.1,b+.15)*(1-ramp(t,q-.2,q)),dy:20,size:58,bg:'#FFE05A'});
@@ -129,7 +129,7 @@ chain(g,{at,D}){
       const f=t<ro?0:t<wh?1:2;if(f==0)look([mix(.9,.4,ramp(t,bk,ro)),1.3,3.6],[0,.75,0]);else if(f==1)look([.7,mix(.5,-.1,ez(ramp(t,ro,ro+.6))),5.2],[0,-.85,0]);else look([mix(-1,.8,ramp(t,wh,D)),2.6,mix(12.2,13.4,ez(ramp(t,wh,D)))],[0,1.05,0])}}},
 fire(g,{at,line,D}){
   const bg=sky('#050A22','#0E1D4A','#2A2350');floor(g,'#2C5A3A');const st=stars(600,70);st.material.fog=false;g.add(st);const L=add(g,lion());L.scale.setScalar(.66);L.position.set(-1.35,1.82,-.3);L.rotation.y=.5;
-  const F=add(g,group());F.position.set(1.15,0,.3);const wood=M('#7A4A2A',{roughness:.9}),end=M('#E0B07A',{roughness:.8});for(let i=0;i<5;i++){const a=i*1.26,o=group(cyl(.15,.17,1.5,wood,null,16),cyl(.145,.145,.02,end,[0,.76,0],16));o.position.set(Math.cos(a)*.42,.3,Math.sin(a)*.42);aim(o,V(-Math.cos(a)*.75,.62,-Math.sin(a)*.75));F.add(o)}for(let i=0;i<11;i++){const a=i*.571;F.add(ball([.2,.15,.18],M('#7d8791',{roughness:.9}),[Math.cos(a)*1.05,.08,Math.sin(a)*1.05],1))}
+  const F=add(g,group());F.position.set(1.15,0,.3);const wood=M('#7A4A2A',{roughness:.9}),end=M('#E0B07A',{roughness:.8});for(let i=0;i<5;i++){const a=i*1.26,o=group(cyl(.19,.22,2.3,wood,null,16),cyl(.185,.185,.02,end,[0,-1.16,0],16));o.position.set(Math.cos(a)*.62,.3,Math.sin(a)*.62);aim(o,V(-Math.cos(a)*.75,.62,-Math.sin(a)*.75));F.add(o)}for(let i=0;i<11;i++){const a=i*.571;F.add(ball([.2,.15,.18],M('#7d8791',{roughness:.9}),[Math.cos(a)*1.5,.08,Math.sin(a)*1.5],1))}
   const fg=new T.SphereGeometry(1,20,24),pa=fg.attributes.position;for(let i=0;i<pa.count;i++){const y=pa.getY(i);if(y>0){const k=(1-y)**.5;pa.setXYZ(i,pa.getX(i)*k,y*2.6,pa.getZ(i)*k)}}
   const fl=[...Array(13)].map((_,i)=>{const o=mesh(fg,new T.MeshBasicMaterial({color:['#FF6A13','#FF9A1F','#FFD84A'][i%3],transparent:true,opacity:[.5,.6,.85][i%3],blending:T.AdditiveBlending,depthWrite:false,toneMapped:false}),null,false);o.renderOrder=i%3;F.add(o);return o}),halo=add(F,glow('#FF8A1E',7,.55)),pl=add(g,new T.PointLight('#FF8A2A',40,14,1.7));halo.position.set(0,1,-.2);pl.position.set(1.0,1.3,1.1);
   const co=[...Array(9)].map(()=>add(g,mol.co2(.26))),ph=[...Array(34)].map(()=>add(g,photon(.055))),ta=at('air')-.2,l1=line(1),old=at('old')-.1;

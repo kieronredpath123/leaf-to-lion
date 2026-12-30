@@ -15,6 +15,10 @@ Every video opens on something that sounds wrong but is true, proves it, shows t
 - Over 61 seconds. First line 10 words or fewer. Short sentences. Plain words; a technical term only when the picture explains it.
 - Every video needs a different story, different scenes and a different ending: YouTube won't pay for repeated or templated ones.
 - Background sound the whole way through, fitting each scene, under the narrator (Kieron, 30 Dec 2026: it keeps viewers hooked). `sound.py` refuses an episode without it.
+- Make episodes on Fable 5.2, and check every finished video for inconsistencies before Kieron sees it (Kieron, 30 Dec 2026): one frame a second
+  of the whole video, looked at for things that pass through each other, anything cut off by the frame's edge or hidden by a label or caption,
+  things that move or open the wrong way, a thing the narrator names that isn't on screen, numbers on screen that don't match the words,
+  and a character that changes look between scenes. Fix and render again before sending.
 - Original scenes only: no stock footage, no copied characters, no real people's faces or voices.
 - Exactly 5 hashtags. `yt_title` has no hashtags. Videos carry the AI label.
 - This repo is public (free Actions): no keys, emails or private details in files or logs.
