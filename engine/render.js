@@ -1,5 +1,6 @@
 // node engine/render.js <episode>                  renders out/<episode>/video.mp4 (run sound.py first)
 // node engine/render.js <episode> stills 1,5.5,20  saves small check frames instead
+// node engine/render.js <episode> sound           puts a new mix.wav on the finished video (only if timing.json didn't change)
 const { chromium } = require('playwright'), http = require('http'), fs = require('fs'), path = require('path');
 const { spawn } = require('child_process'), os = require('os');
 const ROOT = path.resolve(__dirname, '..'), FPS = 30, [, , ep, mode, times] = process.argv;
@@ -42,10 +43,18 @@ async function part(i, a, b) {
   stdin.end(); await done; await browser.close(); return file;
 }
 
+const join = async picture => {
+  const tmp = path.join(OUT, 'new.mp4');
+  await run([...picture, '-i', path.join(OUT, 'mix.wav'), '-map', '0:v', '-map', '1:a', '-c:v', 'copy',
+    '-af', 'loudnorm=I=-14:TP=-1.5,aresample=48000', '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart', tmp]);
+  fs.renameSync(tmp, path.join(OUT, 'video.mp4'));
+};
+
 const launch = () => chromium.launch({ executablePath: process.env.CHROMIUM || undefined, args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
 
 server.listen(0, async () => {
-  if (mode === 'stills') {
+  if (mode === 'sound') await join(['-i', path.join(OUT, 'video.mp4')]);
+  else if (mode === 'stills') {
     const browser = await launch(), page = await open(browser);
     for (const t of times.split(',')) fs.writeFileSync(path.join(OUT, `still-${t}.jpg`), await frame(page, +t, 432));
     await browser.close();
@@ -54,8 +63,7 @@ server.listen(0, async () => {
     const n = Math.floor((last.t + last.d + last.g) * FPS), k = Math.min(4, os.cpus().length);
     const files = await Promise.all([...Array(k).keys()].map(i => part(i, Math.floor(n * i / k), Math.floor(n * (i + 1) / k))));
     fs.writeFileSync(path.join(OUT, 'parts.txt'), files.map(f => `file '${f}'`).join('\n'));
-    await run(['-f', 'concat', '-safe', '0', '-i', path.join(OUT, 'parts.txt'), '-i', path.join(OUT, 'mix.wav'), '-map', '0:v', '-map', '1:a', '-c:v', 'copy',
-      '-af', 'loudnorm=I=-14:TP=-1.5,aresample=48000', '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart', path.join(OUT, 'video.mp4')]);
+    await join(['-f', 'concat', '-safe', '0', '-i', path.join(OUT, 'parts.txt')]);
     files.forEach(f => fs.unlinkSync(f));
     console.log(`${ep}: rendered ${n} frames`);
   }

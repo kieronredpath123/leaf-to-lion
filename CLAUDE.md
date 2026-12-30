@@ -14,12 +14,14 @@ Every video opens on something that sounds wrong but is true, proves it, shows t
 - Check every fact against a good source and list it under `facts`. If a simplification would mislead, say it properly or leave it out.
 - Over 61 seconds. First line 10 words or fewer. Short sentences. Plain words; a technical term only when the picture explains it.
 - Every video needs a different story, different scenes and a different ending: YouTube won't pay for repeated or templated ones.
+- Background sound the whole way through, fitting each scene, under the narrator (Kieron, 30 Dec 2026: it keeps viewers hooked). `sound.py` refuses an episode without it.
 - Original scenes only: no stock footage, no copied characters, no real people's faces or voices.
 - Exactly 5 hashtags. `yt_title` has no hashtags. Videos carry the AI label.
 - This repo is public (free Actions): no keys, emails or private details in files or logs.
 
 ## How it works
-- `episodes/<id>/script.json`: lines (`shot`, `text`, `gap`, `fx` = [sound, word it lands on]), title, caption, description, facts.
+- `episodes/<id>/script.json`: lines (`shot`, `text`, `gap`, `fx` = [sound, word it lands on]), `bed` = background sound
+  from there on (`meadow`, `night`, `wind`, `inside`, `warmth`, `hum`, `room`; add new ones in `sound.py`), title, caption, description, facts.
 - `episodes/<id>/shots.js`: one function per shot id. It builds its scene once and returns `t => {...}`; `at('word')` is when a word is spoken,
   so pictures land on the words. Neighbouring lines with the same shot play as one scene.
 - `engine/kit.js`: lion, trees, leaves, molecules, photons, hummingbird, heart, flowers, labels, lights, `paint` (free 2D drawing on top). Add new reusable things here.

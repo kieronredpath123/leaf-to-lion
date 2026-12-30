@@ -27,7 +27,8 @@
      "thud",
      "dies"
     ]
-   ]
+   ],
+   "bed": "night"
   },
   {
    "shot": "hook",
@@ -36,6 +37,13 @@
    "fx": [
     [
      "whoosh",
+     "breakfast"
+    ]
+   ],
+   "bed": [
+    "night",
+    [
+     "meadow",
      "breakfast"
     ]
    ]
@@ -48,6 +56,10 @@
     [
      "whoosh",
      0
+    ],
+    [
+     "heart-fast",
+     "heart"
     ]
    ]
   },
@@ -75,6 +87,13 @@
      "whoosh",
      "dark"
     ]
+   ],
+   "bed": [
+    "meadow",
+    [
+     "night",
+     "dark"
+    ]
    ]
   },
   {
@@ -90,7 +109,8 @@
      "pop",
      "surface"
     ]
-   ]
+   ],
+   "bed": "warmth"
   },
   {
    "shot": "gauge",
@@ -101,7 +121,8 @@
      "charge",
      "warm"
     ]
-   ]
+   ],
+   "bed": "night"
   },
   {
    "shot": "switch",
@@ -112,6 +133,9 @@
      "snap",
      "off"
     ]
+   ],
+   "bed": [
+    "room"
    ]
   },
   {
@@ -120,10 +144,11 @@
    "gap": 0.25,
    "fx": [
     [
-     "whoosh",
-     "drops"
+     "heart-slow",
+     0
     ]
-   ]
+   ],
+   "bed": "night"
   },
   {
    "shot": "andes",
@@ -139,7 +164,14 @@
      "fridge"
     ]
    ],
-   "take": 2
+   "take": 2,
+   "bed": [
+    "wind",
+    [
+     "hum",
+     "that's"
+    ]
+   ]
   },
   {
    "shot": "weigh",
@@ -154,7 +186,8 @@
      "thud",
      "fifteen"
     ]
-   ]
+   ],
+   "bed": "meadow"
   },
   {
    "shot": "wake",
@@ -169,6 +202,13 @@
      "charge",
      "shivers"
     ]
+   ],
+   "bed": [
+    "night",
+    [
+     "meadow",
+     "warms"
+    ]
    ]
   },
   {
@@ -180,7 +220,8 @@
      "whoosh",
      "back"
     ]
-   ]
+   ],
+   "bed": "meadow"
   },
   {
    "shot": "sleep",
@@ -191,7 +232,8 @@
      "breath",
      0.6
     ]
-   ]
+   ],
+   "bed": "night"
   }
  ]
 }
