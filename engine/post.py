@@ -79,7 +79,8 @@ def check():
         sys.exit(f"Upload-Post refused the key: HTTP {r.status_code}")
     mine = [p for p in r.json().get("profiles", []) if p.get("username") == user]
     if not mine:
-        sys.exit("No Upload-Post profile has the name in UPLOAD_POST_USER (it must match exactly)")
+        close = [p["username"] for p in r.json().get("profiles", []) if re.search("leaf|lion|nature", p.get("username", ""), re.I) and "@" not in p["username"]]
+        sys.exit(f"No Upload-Post profile has the name in UPLOAD_POST_USER (it must match exactly). Similar: {close or 'none'}")
     on = sorted(k for k, v in (mine[0].get("social_accounts") or {}).items() if v)
     print("Connected:", ", ".join(on) or "nothing")
     missing = [p for p in wanted() if p not in on]
