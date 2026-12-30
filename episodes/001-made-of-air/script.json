@@ -1,0 +1,254 @@
+{
+ "approved": true,
+ "topic": "photosynthesis",
+ "yt_title": "Trees Are Made of Air. Here's the Proof",
+ "caption": "A tree doesn't grow out of the ground. It grows out of the air, and sunlight is what welds it together",
+ "description": "In the 1600s Jan Baptist van Helmont grew a willow in a weighed pot of soil. The tree gained about 74 kg, the soil lost about 57 g. He thought it was all water. It took more than a century to work out the missing piece: carbon dioxide, straight out of the air. Dried wood is almost entirely carbon, oxygen and hydrogen, built by photosynthesis out of air and water, with a pinch of minerals from the soil.",
+ "hashtags": [
+  "photosynthesis",
+  "science",
+  "nature",
+  "plants",
+  "trees"
+ ],
+ "facts": [
+  "Van Helmont (1648): willow 5 lb to 169 lb in five years, soil lost about 2 oz (164 lb = 74 kg, 2 oz = 57 g). https://employees.csbsju.edu/SSAUPE/biol115/van_helmont.htm",
+  "He credited water; the part played by air was shown over a century later.",
+  "Light reactions: light excites chlorophyll, water is split, electrons are replaced, protons build a gradient, oxygen is released. https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Introductory_Biology_(CK-12)/02%3A_Cell_Biology/2.21%3A_Light_Reactions_of_Photosynthesis"
+ ],
+ "lines": [
+  {
+   "shot": "hook",
+   "text": "This tree is made of air.",
+   "gap": 0.2
+  },
+  {
+   "shot": "hook",
+   "text": "Not soil. Air, and a splash of water. And there's proof.",
+   "gap": 0.3,
+   "fx": [
+    [
+     "whoosh",
+     "soil"
+    ],
+    [
+     "drop",
+     "water"
+    ]
+   ]
+  },
+  {
+   "shot": "pot",
+   "text": "Four hundred years ago, a scientist planted a tiny willow in a big pot of soil. He weighed everything.",
+   "gap": 0.15,
+   "fx": [
+    [
+     "pop",
+     "willow"
+    ],
+    [
+     "ding",
+     "weighed"
+    ]
+   ]
+  },
+  {
+   "shot": "scale",
+   "text": "Five years later, the tree had gained seventy-four kilos. The soil had lost fifty-seven grams.",
+   "gap": 0.2,
+   "fx": [
+    [
+     "rise",
+     0.2
+    ],
+    [
+     "ding",
+     "seventy-four"
+    ],
+    [
+     "thud",
+     "fifty-seven"
+    ]
+   ]
+  },
+  {
+   "shot": "scale",
+   "text": "So where did the tree come from?",
+   "gap": 0.4
+  },
+  {
+   "shot": "sun",
+   "text": "It starts with a photon. A tiny packet of light. It leaves the Sun, crosses space for eight minutes, and hits this leaf.",
+   "gap": 0.2,
+   "fx": [
+    [
+     "pop",
+     "photon"
+    ],
+    [
+     "whoosh",
+     "leaves"
+    ],
+    [
+     "rise",
+     "crosses"
+    ],
+    [
+     "zap",
+     "hits"
+    ]
+   ]
+  },
+  {
+   "shot": "cell",
+   "text": "Go inside. These green pods are chloroplasts. They're solar powered factories.",
+   "gap": 0.2,
+   "fx": [
+    [
+     "whoosh",
+     0
+    ],
+    [
+     "charge",
+     "solar"
+    ]
+   ]
+  },
+  {
+   "shot": "photon",
+   "text": "The photon hits chlorophyll, and kicks an electron loose. Now the leaf needs a new one.",
+   "gap": 0.15,
+   "fx": [
+    [
+     "zap",
+     "hits"
+    ],
+    [
+     "pop",
+     "kicks"
+    ]
+   ]
+  },
+  {
+   "shot": "water",
+   "text": "So it rips apart water, pulled up all the way from the roots.",
+   "gap": 0.15,
+   "fx": [
+    [
+     "snap",
+     "rips"
+    ],
+    [
+     "whoosh",
+     "pulled"
+    ]
+   ]
+  },
+  {
+   "shot": "water",
+   "text": "The electrons fill the gap. The protons charge the factory, like a battery. And the oxygen? That's rubbish. The leaf throws it out.",
+   "gap": 0.2,
+   "fx": [
+    [
+     "drop",
+     "fill"
+    ],
+    [
+     "charge",
+     "charge"
+    ],
+    [
+     "ding",
+     "battery"
+    ],
+    [
+     "pop",
+     "oxygen"
+    ],
+    [
+     "whoosh",
+     "throws"
+    ]
+   ]
+  },
+  {
+   "shot": "breath",
+   "text": "You're breathing it right now.",
+   "gap": 0.4,
+   "fx": [
+    [
+     "breath",
+     0
+    ]
+   ]
+  },
+  {
+   "shot": "air",
+   "text": "Then the air comes in. Carbon dioxide slips through tiny holes in the leaf, and that stored sunlight builds it into sugar.",
+   "gap": 0.2,
+   "fx": [
+    [
+     "whoosh",
+     "slips"
+    ],
+    [
+     "rise",
+     "sunlight"
+    ],
+    [
+     "ding",
+     "sugar"
+    ]
+   ]
+  },
+  {
+   "shot": "chain",
+   "text": "Link thousands of sugars in a chain, and you get wood. Bark. Roots. A whole tree, built out of thin air.",
+   "gap": 0.35,
+   "fx": [
+    [
+     "links",
+     0.1
+    ],
+    [
+     "thud",
+     "bark"
+    ],
+    [
+     "thud",
+     "roots"
+    ],
+    [
+     "rise",
+     "whole"
+    ]
+   ]
+  },
+  {
+   "shot": "fire",
+   "text": "So when you burn a log, you're running it backwards. The air goes back to being air.",
+   "gap": 0.2,
+   "fx": [
+    [
+     "crackle",
+     0
+    ]
+   ]
+  },
+  {
+   "shot": "fire",
+   "text": "And that warmth on your face? That's old sunlight, finally getting out.",
+   "gap": 1.2,
+   "fx": [
+    [
+     "crackle",
+     0
+    ],
+    [
+     "rise",
+     "finally"
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+name: check
+# Checks the Upload-Post key and that this channel's accounts are connected. Never posts.
+on:
+  workflow_dispatch:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: pip install requests
+      - continue-on-error: true   # read the log for the answer; a failed run would only send emails
+        run: python engine/post.py check
+        env:
+          UPLOAD_POST_API_KEY: ${{ secrets.UPLOAD_POST_API_KEY }}
+          UPLOAD_POST_USER: ${{ vars.UPLOAD_POST_USER || 'LeaftoLion' }}
+          PLATFORMS: ${{ vars.PLATFORMS }}
