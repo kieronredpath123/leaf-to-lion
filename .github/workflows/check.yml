@@ -11,8 +11,9 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - run: pip install requests
-      - run: python engine/post.py check
+      - continue-on-error: true   # read the log for the answer; a failed run would only send emails
+        run: python engine/post.py check
         env:
           UPLOAD_POST_API_KEY: ${{ secrets.UPLOAD_POST_API_KEY }}
-          UPLOAD_POST_USER: ${{ vars.UPLOAD_POST_USER || secrets.UPLOAD_POST_USER || 'LeaftoLion' }}
+          UPLOAD_POST_USER: ${{ vars.UPLOAD_POST_USER || 'LeaftoLion' }}
           PLATFORMS: ${{ vars.PLATFORMS }}

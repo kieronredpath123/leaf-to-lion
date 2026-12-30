@@ -74,7 +74,7 @@ photon(g,{at,D}){
   const sock=add(g,mesh(new T.TorusGeometry(.36,.035,12,40),glowM('#FF6B5A'),[0,.6,.15],false)),h=at('hits')+.25,k0=at('kicks')+.05,nd=at('needs');
   return t=>{S.background=bg;light([-4,8,8],2.3,'#fff4d0',.6);const a=V(-3.6,6,3.5),b=V(0,.6,.3),q=ramp(t,-.35,h);ph.visible=t<h;ph.position.copy(a).lerp(b,q);aim(ph,b.clone().sub(a));const x=Math.max(0,t-h);f.scale.setScalar(2+out(x*2)*8);f.material.opacity=x?Math.max(0,1-x*1.2):0;
     const w=x?Math.exp(-x*1.6):0,ex=ramp(t,h,k0);c.m.emissiveIntensity=.5+w*1.6;c.scale.setScalar(1+w*.1*Math.sin(t*38));c.rotation.set(-.1,Math.sin(t*.7)*.3,0);
-    const j=ramp(t,k0,k0+.75),j2=ez(ramp(t,k0+1.2,nd+.2));e.position.copy(j?arc(V(0,.6,.3),V(1.15,3.1,.8),.7,out(j)).add(V(j2*3.5+Math.sin(t*3)*.05,j2*1.5+Math.sin(t*4)*.06,0)):V(Math.sin(t*50)*.05*ex,.6+Math.cos(t*43)*.05*ex,.3));
+    const j=ramp(t,k0,k0+.75),j2=ez(ramp(t,k0+1.2,nd+.2));e.position.copy(j?arc(V(0,.6,.3),V(1.2,2.2,.8),.2,out(j)).add(V(j2*3.5+Math.sin(t*3)*.05,j2*1.5+Math.sin(t*4)*.06,0)):V(Math.sin(t*50)*.05*ex,.6+Math.cos(t*43)*.05*ex,.3));
     const n=t>k0+.2;sock.visible=n;sock.scale.setScalar(1+.14*Math.sin(t*9));sock.position.z=.25;look([mix(-.7,.8,t/D),1,mix(10.5,8.8,ez(t/D))],[0,-.25,0]);
     tag(c,'chlorophyll',{k:ramp(t,at('chlorophyll'),at('chlorophyll')+.2)*(1-ramp(t,k0-.15,k0)),dy:290,size:58});tag(e,'electron',{k:ramp(t,at('electron'),at('electron')+.2)*(1-ramp(t,nd-.3,nd-.1)),dy:-110,size:58});tag(V(0,.6,.3),'1 electron missing',{k:ramp(t,nd-.1,nd+.15),dy:290,bg:'#FF6B5A',c:'#fff',size:56})}},
 water(g,{at,line}){
