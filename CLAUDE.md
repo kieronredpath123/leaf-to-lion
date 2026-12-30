@@ -32,5 +32,5 @@ Every video opens on something that sounds wrong but is true, proves it, shows t
 
 ## Setup
 `npm ci`, `pip install -r requirements.txt`, ffmpeg. Recording: `requirements-voices.txt` in its own virtual environment; `faster-whisper` for `words.py`.
-Secret `UPLOAD_POST_API_KEY`; variables `UPLOAD_POST_USER` (this channel's profile), optional `PLATFORMS` (default `youtube`; make it
+Secret `UPLOAD_POST_API_KEY`; optional variables `UPLOAD_POST_USER` (default `LeaftoLion`, this channel's profile), `PLATFORMS` (default `youtube`; make it
 `tiktok,youtube` once TikTok is connected) and `POSTING_ENABLED` (`false` stops posting).
