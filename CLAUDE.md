@@ -8,10 +8,11 @@ One question about the natural world per video. The look is "realistic but anima
 a real-looking surface up close (leaf skin, feathers, fur, shell), then a cutaway of what is under it, with the mechanism moving inside. Dark
 background, soft light, dark corners, small labels on the parts, small captions near the top (`export const captions='small'` in `shots.js`).
 No cartoon faces, and no whole animal trying to look real: our engine can't do that, so show its surface and its insides.
-`docs/realistic-sample-shots.js` is the sample he chose from (leaf pores, then hummingbird feathers and heart): start from its textures and cells.
+`engine/real.js` holds this look's parts (tissue textures, feathers, heart, fat cells, heart trace, backdrops, small labels): build on it and add to it.
+`docs/realistic-sample-shots.js` is the sample he chose from; episode 2 is the first full episode in the look (its cartoon version is `docs/episode-2-cartoon-shots.js`).
 The narrator is a warm, plain-speaking voice with no name and no claimed expertise, often speaking to "you". The lion mascot stays on the channel art only.
 Every video opens on something that sounds wrong but is true, proves it, shows the mechanism, and ends on a line that changes how you see something ordinary.
-Episodes 1 and 2 were made in the earlier cartoon look; `engine/faces.js` and `docs/look-sample-shots.js` are from a look he then dropped.
+Episode 1 was made in the earlier cartoon look; `engine/faces.js` and `docs/look-sample-shots.js` are from a look he then dropped.
 
 ## Rules
 - Kieron sees every finished video before it goes out. Only when he says yes, turn `"approved": false` into `true` in its `script.json`.
