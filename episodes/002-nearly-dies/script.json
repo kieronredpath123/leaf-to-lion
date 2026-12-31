@@ -1,0 +1,241 @@
+{
+ "approved": true,
+ "topic": "torpor in hummingbirds",
+ "yt_title": "This Bird Nearly Dies Every Single Night",
+ "caption": "Hummingbirds use up energy so fast that a normal night's sleep could starve them, so they switch themselves off until morning",
+ "description": "It's called torpor. In 2020 researchers measured six hummingbird species overnight in the Andes. A black metaltail cooled to about 3.3°C, the lowest body temperature recorded in a bird. Birds in torpor for 12 hours lost about 2% of their weight, while those that used it only briefly lost up to 15%.",
+ "hashtags": [
+  "hummingbird",
+  "animals",
+  "science",
+  "nature",
+  "birds"
+ ],
+ "facts": [
+  "Heart about 1,200 a minute by day, as low as 40 in torpor; 2% weight lost in 12 h of torpor, up to 15% when brief; they warm up by vibrating muscles. https://www.smithsonianmag.com/smart-news/hummingbirds-andes-go-chilly-extremes-good-nights-sleep-180975767/ (another release says 50 to 80, so the script says 'about forty')",
+  "3.3 C, record low for a bird; 24 of 26 birds used torpor, 5 to 10 hours. https://phys.org/news/2020-09-hummingbird-body-temperature-nightly-torpor.html",
+  "Rewarms about 1.5 C a minute, up to half an hour. https://www.up.ac.za/research-matters/news/zoology-prof-part-of-study-finds-hummingbirds-drop-body-temperature-near-freezing-point-0",
+  "Drinks 2 to 3 times its weight in sugar water a day. https://journeynorth.org/tm/humm/EnergyTorpor.html",
+  "Fat built up by day is the fuel for the overnight fast; in summer they go into torpor when fat falls below about 5% of body mass. https://elifesciences.org/digests/70062/what-triggers-torpor",
+  "Normal body temperature about 40 C (104 F); chest flight muscles are about a third of body weight. https://web.stanford.edu/group/stanfordbirds/text/essays/Metabolism.html and https://journeynorth.org/jnorth/tm/humm/AdaptationsBody.html"
+ ],
+ "lines": [
+  {
+   "shot": "plumage",
+   "text": "This bird nearly dies every night.",
+   "gap": 0.25,
+   "fx": [
+    [
+     "thud",
+     "dies"
+    ]
+   ],
+   "bed": "night"
+  },
+  {
+   "shot": "plumage",
+   "text": "On purpose. And by breakfast, it's fine.",
+   "gap": 0.35,
+   "fx": [
+    [
+     "whoosh",
+     "breakfast"
+    ]
+   ],
+   "bed": [
+    "night",
+    [
+     "meadow",
+     "breakfast"
+    ]
+   ]
+  },
+  {
+   "shot": "heart",
+   "text": "By day, a hummingbird never stops. Its tiny heart beats faster than you can count. Twenty times, every second.",
+   "gap": 0.2,
+   "fx": [
+    [
+     "whoosh",
+     0
+    ],
+    [
+     "heart-fast",
+     "heart"
+    ]
+   ],
+   "bed": "inside"
+  },
+  {
+   "shot": "nectar",
+   "text": "To keep going, it drinks sweet nectar from flowers, all day long.",
+   "gap": 0.25,
+   "fx": [
+    [
+     "drop",
+     "nectar"
+    ]
+   ],
+   "bed": "meadow"
+  },
+  {
+   "shot": "skin",
+   "text": "But then it gets dark. No flowers. No food. And a tiny body can't stay warm.",
+   "gap": 0.2,
+   "fx": [
+    [
+     "whoosh",
+     "dark"
+    ]
+   ],
+   "bed": [
+    "meadow",
+    [
+     "night",
+     "dark"
+    ]
+   ]
+  },
+  {
+   "shot": "small",
+   "text": "Here's why. Small things go cold fast. A big bird keeps its warmth deep inside. A tiny one can't.",
+   "gap": 0.25,
+   "fx": [
+    [
+     "pop",
+     "big"
+    ]
+   ],
+   "bed": "wind"
+  },
+  {
+   "shot": "fat",
+   "text": "If it stayed warm all night, it would run out of energy before morning.",
+   "gap": 0.3,
+   "fx": [
+    [
+     "charge",
+     "warm"
+    ]
+   ],
+   "bed": "inside"
+  },
+  {
+   "shot": "off",
+   "text": "So it switches itself off.",
+   "gap": 0.45,
+   "fx": [
+    [
+     "heart-brief",
+     0
+    ],
+    [
+     "snap",
+     "off"
+    ]
+   ],
+   "bed": "inside"
+  },
+  {
+   "shot": "off",
+   "text": "Its heart slows right down, almost to a stop. And its body goes cold.",
+   "gap": 0.25,
+   "fx": [
+    [
+     "heart-slow",
+     0
+    ]
+   ],
+   "bed": "inside"
+  },
+  {
+   "shot": "cold",
+   "text": "High in the mountains, scientists found one as cold as the inside of your fridge.",
+   "gap": 0.25,
+   "fx": [
+    [
+     "ding",
+     "cold"
+    ],
+    [
+     "pop",
+     "fridge"
+    ]
+   ],
+   "bed": [
+    "wind",
+    [
+     "hum",
+     "inside"
+    ]
+   ]
+  },
+  {
+   "shot": "weigh",
+   "text": "And it works. Birds that shut down all night barely lost any weight. Birds that hardly shut down lost a lot more.",
+   "gap": 0.3,
+   "fx": [
+    [
+     "ding",
+     "barely"
+    ],
+    [
+     "thud",
+     "more"
+    ]
+   ],
+   "bed": "inside"
+  },
+  {
+   "shot": "shiver",
+   "text": "Then, around dawn, the engine restarts. It shivers its muscles, and slowly warms back up.",
+   "gap": 0.2,
+   "fx": [
+    [
+     "rise",
+     "restarts"
+    ],
+    [
+     "charge",
+     "shivers"
+    ]
+   ],
+   "bed": [
+    "inside",
+    [
+     "warmth",
+     "warms"
+    ]
+   ]
+  },
+  {
+   "shot": "wing",
+   "text": "Half an hour later, it's back in the air, as if nothing happened.",
+   "gap": 0.35,
+   "fx": [
+    [
+     "whoosh",
+     "back"
+    ]
+   ],
+   "bed": "meadow"
+  },
+  {
+   "shot": "wing",
+   "text": "Ready to do it all again tonight.",
+   "gap": 0.35
+  },
+  {
+   "shot": "eye",
+   "text": "So next time you say you slept like the dead, remember. This bird actually means it.",
+   "gap": 1.3,
+   "fx": [
+    [
+     "breath",
+     0.6
+    ]
+   ],
+   "bed": "night"
+  }
+ ]
+}
