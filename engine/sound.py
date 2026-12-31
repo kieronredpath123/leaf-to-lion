@@ -86,7 +86,7 @@ def beats(rates, amp=.5):
 
 FX["heart-fast"] = lambda: beats(np.full(int(5.5 * SR), 6.), .4)
 FX["heart-brief"] = lambda: beats(np.full(int(2.2 * SR), 6.), .4)
-FX["heart-slow"] = lambda: beats(np.interp(np.arange(int(6 * SR)) / SR, [1.2, 3.4], [6, .8]), .6)
+FX["heart-slow"] = lambda: beats(np.interp(np.arange(int(6 * SR)) / SR, [.4, 2.4], [6, .8]), .6)
 
 # background sounds, all made here so nothing needs a licence
 air = np.random.default_rng(11)

@@ -2,7 +2,7 @@
  "approved": false,
  "topic": "torpor in hummingbirds",
  "yt_title": "This Bird Nearly Dies Every Single Night",
- "caption": "Hummingbirds burn energy so fast that sleeping normally could starve them, so they switch themselves off until morning",
+ "caption": "Hummingbirds use up energy so fast that a normal night's sleep could starve them, so they switch themselves off until morning",
  "description": "It's called torpor. In 2020 researchers measured six hummingbird species overnight in the Andes. A black metaltail cooled to about 3.3°C, the lowest body temperature recorded in a bird. Birds in torpor for 12 hours lost about 2% of their weight, while those that used it only briefly lost up to 15%.",
  "hashtags": [
   "hummingbird",
@@ -52,7 +52,7 @@
   },
   {
    "shot": "heart",
-   "text": "By day, a hummingbird lives flat out. Its heart can beat twelve hundred times a minute. That's twenty beats, every second.",
+   "text": "By day, a hummingbird never stops. Its tiny heart beats faster than you can count. Twenty times, every second.",
    "gap": 0.2,
    "fx": [
     [
@@ -68,7 +68,7 @@
   },
   {
    "shot": "nectar",
-   "text": "To pay for that, it can drink more than its own body weight in nectar, every single day.",
+   "text": "To keep going, it drinks sweet nectar from flowers, all day long.",
    "gap": 0.25,
    "fx": [
     [
@@ -80,7 +80,7 @@
   },
   {
    "shot": "skin",
-   "text": "But then it gets dark. No flowers. No fuel. And a tiny body can't hold its heat.",
+   "text": "But then it gets dark. No flowers. No food. And a tiny body can't stay warm.",
    "gap": 0.2,
    "fx": [
     [
@@ -98,19 +98,19 @@
   },
   {
    "shot": "small",
-   "text": "Here's why. A body this small is nearly all surface. Its warmth is never far from the cold air.",
+   "text": "Here's why. Small things go cold fast. A big bird keeps its warmth deep inside. A tiny one can't.",
    "gap": 0.25,
    "fx": [
     [
      "pop",
-     "surface"
+     "big"
     ]
    ],
    "bed": "wind"
   },
   {
    "shot": "fat",
-   "text": "If it stayed warm all night, it could run out of fuel before morning.",
+   "text": "If it stayed warm all night, it would run out of energy before morning.",
    "gap": 0.3,
    "fx": [
     [
@@ -138,7 +138,7 @@
   },
   {
    "shot": "off",
-   "text": "Its heart drops from twelve hundred beats a minute, to about forty. And its body goes cold.",
+   "text": "Its heart slows right down, almost to a stop. And its body goes cold.",
    "gap": 0.25,
    "fx": [
     [
@@ -150,40 +150,45 @@
   },
   {
    "shot": "cold",
-   "text": "High in the Andes, scientists measured one at three point three degrees. That's as cold as the inside of your fridge.",
+   "text": "High in the mountains, scientists found one as cold as the inside of your fridge.",
    "gap": 0.25,
    "fx": [
     [
      "ding",
-     "three"
+     "cold"
     ],
     [
      "pop",
      "fridge"
     ]
    ],
-   "take": 2,
-   "bed": "wind"
+   "bed": [
+    "wind",
+    [
+     "hum",
+     "inside"
+    ]
+   ]
   },
   {
    "shot": "weigh",
-   "text": "And it works. Birds that shut down all night lost two percent of their weight. Birds that barely did it lost up to fifteen.",
+   "text": "And it works. Birds that shut down all night barely lost any weight. Birds that hardly shut down lost a lot more.",
    "gap": 0.3,
    "fx": [
     [
      "ding",
-     "two"
+     "barely"
     ],
     [
      "thud",
-     "fifteen"
+     "more"
     ]
    ],
    "bed": "inside"
   },
   {
    "shot": "shiver",
-   "text": "Then, around dawn, the engine restarts. It shivers its flight muscles, and warms up by more than a degree every minute.",
+   "text": "Then, around dawn, the engine restarts. It shivers its muscles, and slowly warms back up.",
    "gap": 0.2,
    "fx": [
     [
@@ -214,6 +219,11 @@
     ]
    ],
    "bed": "meadow"
+  },
+  {
+   "shot": "wing",
+   "text": "Ready to do it all again tonight.",
+   "gap": 0.35
   },
   {
    "shot": "eye",

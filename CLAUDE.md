@@ -18,6 +18,9 @@ Episode 1 was made in the earlier cartoon look; `engine/faces.js` and `docs/look
 - Kieron sees every finished video before it goes out. Only when he says yes, turn `"approved": false` into `true` in its `script.json`.
 - One video a day at most, public at 18:00 UK (Kieron, 30 Dec 2026).
 - Check every fact against a good source and list it under `facts`. If a simplification would mislead, say it properly or leave it out.
+- For all ages, children and older people especially (Kieron, 31 Dec 2026: "too much math... too intellectual... dumb it down a little"): everyday words, one idea a line,
+  at most one or two numbers in a whole video, and comparisons to things at home (a fridge, a cup of tea) instead of figures. Still true and still sourced.
+  Family-friendly, but a general-audience channel: don't mark videos "made for kids" on YouTube (that turns off comments and personalised ads).
 - Over 61 seconds. First line 10 words or fewer. Short sentences. Plain words; a technical term only when the picture explains it.
 - Every video needs a different story, different scenes and a different ending: YouTube won't pay for repeated or templated ones.
 - Background sound the whole way through, fitting each scene, under the narrator (Kieron, 30 Dec 2026: it keeps viewers hooked). `sound.py` refuses an episode without it.
