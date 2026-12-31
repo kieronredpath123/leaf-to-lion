@@ -4,13 +4,14 @@ Animated shorts about how nature works: plants, animals, evolution. Its own YouT
 Separate from FinShorts and Clive: never share their Upload-Post profiles, scripts or state.
 
 ## The show
-One question about the natural world per video, answered by showing it happen in 3D. From episode 3 the animal or plant tells its own
-story as "I" (Kieron picked this look on 30 Dec 2026): it has big readable eyes and feelings (`engine/faces.js`), the things inside the story
-(a heart, a cell, a seed) are characters too, scenes cut between wide shots and close-ups of faces, and a short title stays pinned at the top
-(`docs/look-sample-shots.js` is the sample Kieron chose from). Each speaker gets its own made-up voice; say so with `who` on a line once
-`voices.py` supports it. The mascot is a lion with a mane of leaves, who watches, reacts and never speaks.
+One question about the natural world per video. The look is "realistic but animated" (Kieron picked it on 31 Dec 2026, from a reel he sent):
+a real-looking surface up close (leaf skin, feathers, fur, shell), then a cutaway of what is under it, with the mechanism moving inside. Dark
+background, soft light, dark corners, small labels on the parts, small captions near the top (`export const captions='small'` in `shots.js`).
+No cartoon faces, and no whole animal trying to look real: our engine can't do that, so show its surface and its insides.
+`docs/realistic-sample-shots.js` is the sample he chose from (leaf pores, then hummingbird feathers and heart): start from its textures and cells.
+The narrator is a warm, plain-speaking voice with no name and no claimed expertise, often speaking to "you". The lion mascot stays on the channel art only.
 Every video opens on something that sounds wrong but is true, proves it, shows the mechanism, and ends on a line that changes how you see something ordinary.
-Facts stay facts in the first person: the animal only claims what the sources say about its species. Never copy another channel's characters, names or lines.
+Episodes 1 and 2 were made in the earlier cartoon look; `engine/faces.js` and `docs/look-sample-shots.js` are from a look he then dropped.
 
 ## Rules
 - Kieron sees every finished video before it goes out. Only when he says yes, turn `"approved": false` into `true` in its `script.json`.
