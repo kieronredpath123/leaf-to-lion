@@ -1,0 +1,204 @@
+{
+ "approved": true,
+ "topic": "how a Venus flytrap counts touches",
+ "yt_title": "This Plant Can Count to Five",
+ "caption": "A Venus flytrap won't shut for one touch. It waits for two, then keeps counting to make sure it's real food",
+ "description": "Each touch on a trigger hair sends an electrical signal through the leaf. One touch does nothing, a second within about half a minute shuts the trap, and around five tell the plant to seal up and make digestive juices. Researchers in Würzburg worked this out in 2016.",
+ "hashtags": [
+  "venusflytrap",
+  "plants",
+  "science",
+  "nature",
+  "carnivorousplants"
+ ],
+ "facts": [
+  "One touch does nothing, two within about 30 seconds shut the trap, the first is forgotten if the second comes too late, and it counts to five before making digestive juices; each touch is an electrical signal (Böhm and others, Current Biology 2016). https://www.biozentrum.uni-wuerzburg.de/en/news/news-single/news/how-the-venus-flytrap-counts-1 and https://www.sciencenews.org/blog/wild-things/catch-meal-venus-flytrap-counts-five",
+  "Shuts in 0.1 to 0.3 seconds (a blink is about the same). https://www.livescience.com/strangenews/050126_venus_flytrap.html",
+  "An empty trap reopens in about 12 hours; digesting a meal takes 5 to 12 days. https://www.huntington.org/sites/default/files/volunteer-academy/cc2flytrapbkgrnd.pdf",
+  "Usually three trigger hairs on each lobe. https://www.huntington.org/sites/default/files/volunteer-academy/cc2flytrapbkgrnd.pdf"
+ ],
+ "lines": [
+  {
+   "shot": "trap",
+   "text": "This plant can count.",
+   "gap": 0.3,
+   "fx": [
+    [
+     "pop",
+     "count"
+    ]
+   ],
+   "bed": "meadow"
+  },
+  {
+   "shot": "trap",
+   "text": "No brain. No nerves. And it still counts to five.",
+   "gap": 0.35,
+   "fx": [
+    [
+     "ding",
+     "five"
+    ]
+   ]
+  },
+  {
+   "shot": "hairs",
+   "text": "Inside its trap are tiny hairs. They work like alarm buttons.",
+   "gap": 0.25,
+   "fx": [
+    [
+     "pop",
+     "buttons"
+    ]
+   ]
+  },
+  {
+   "shot": "hairs",
+   "text": "Usually three on each side.",
+   "gap": 0.3
+  },
+  {
+   "shot": "hairs",
+   "text": "A fly touches one. Nothing happens. It might just be a raindrop.",
+   "gap": 0.3,
+   "fx": [
+    [
+     "ding",
+     "one"
+    ],
+    [
+     "drop",
+     "raindrop"
+    ]
+   ]
+  },
+  {
+   "shot": "snap",
+   "text": "But touch a second time, and, snap!",
+   "gap": 0.25,
+   "fx": [
+    [
+     "ding",
+     "second"
+    ],
+    [
+     "snap",
+     "snap"
+    ]
+   ]
+  },
+  {
+   "shot": "snap",
+   "text": "It shuts about as fast as you can blink.",
+   "gap": 0.35
+  },
+  {
+   "shot": "cells",
+   "text": "Each touch sends a tiny spark of electricity through the leaf. One spark, the plant waits. Two sparks, it shuts.",
+   "gap": 0.3,
+   "fx": [
+    [
+     "zap",
+     "spark"
+    ],
+    [
+     "zap",
+     "one"
+    ],
+    [
+     "zap",
+     "two"
+    ]
+   ],
+   "bed": "inside"
+  },
+  {
+   "shot": "cells",
+   "text": "And if the second touch comes too late, it forgets the first, and starts again.",
+   "gap": 0.3,
+   "fx": [
+    [
+     "zap",
+     0.2
+    ],
+    [
+     "whoosh",
+     "forgets"
+    ]
+   ]
+  },
+  {
+   "shot": "why",
+   "text": "Why so careful? Closing is hard work. And opening again takes half a day.",
+   "gap": 0.3,
+   "fx": [
+    [
+     "rise",
+     "opening"
+    ]
+   ],
+   "bed": "meadow"
+  },
+  {
+   "shot": "inside",
+   "text": "Now the fly wriggles. Every wriggle is another touch. Three. Four. Five.",
+   "gap": 0.25,
+   "fx": [
+    [
+     "ding",
+     "three"
+    ],
+    [
+     "ding",
+     "four"
+    ],
+    [
+     "ding",
+     "five"
+    ]
+   ],
+   "bed": "inside"
+  },
+  {
+   "shot": "inside",
+   "text": "At five, the plant knows it is real food. It seals the trap tight, and starts to make its stomach juices.",
+   "gap": 0.3,
+   "fx": [
+    [
+     "charge",
+     "seals"
+    ],
+    [
+     "drop",
+     "juices"
+    ]
+   ]
+  },
+  {
+   "shot": "inside",
+   "text": "Then it slowly drinks its meal, for about a week.",
+   "gap": 0.35
+  },
+  {
+   "shot": "rain",
+   "text": "When it's done, the trap opens again. And it waits.",
+   "gap": 0.35,
+   "bed": "meadow"
+  },
+  {
+   "shot": "rain",
+   "text": "So it never wastes a meal on a raindrop. Not bad, for something with no brain at all.",
+   "gap": 1.3,
+   "fx": [
+    [
+     "drop",
+     "raindrop"
+    ],
+    [
+     "breath",
+     0.6
+    ]
+   ]
+  }
+ ]
+}
