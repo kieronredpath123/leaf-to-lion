@@ -46,7 +46,7 @@ async function part(i, a, b) {
 const join = async picture => {
   const tmp = path.join(OUT, 'new.mp4');
   await run([...picture, '-i', path.join(OUT, 'mix.wav'), '-map', '0:v', '-map', '1:a', '-c:v', 'copy',
-    '-af', 'loudnorm=I=-14:TP=-1.5,aresample=48000', '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart', tmp]);
+    '-af', 'loudnorm=I=-14:TP=-1.5,alimiter=limit=0.85:level=false,aresample=48000', '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart', tmp]);
   fs.renameSync(tmp, path.join(OUT, 'video.mp4'));
 };
 
