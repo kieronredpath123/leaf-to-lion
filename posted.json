@@ -10,5 +10,17 @@
    "youtube": "Scheduled on YouTube for 2026-12-31T18:00:00Z (private until then): https://www.youtube.com/watch?v=zyw1uyRb-1M"
   },
   "errors": {}
+ },
+ "002-nearly-dies": {
+  "at": "2027-01-01T11:22:03+00:00",
+  "status": "posted",
+  "platforms": [
+   "youtube"
+  ],
+  "request_id": "732f7d173af94f7bb8e8c2c8097c3564",
+  "urls": {
+   "youtube": "Scheduled on YouTube for 2027-01-01T18:00:00Z (private until then): https://www.youtube.com/watch?v=rN-m-wU_1nI"
+  },
+  "errors": {}
  }
 }
