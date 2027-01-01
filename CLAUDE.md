@@ -15,7 +15,9 @@ Every video opens on something that sounds wrong but is true, proves it, shows t
 Episode 1 was made in the earlier cartoon look; `engine/faces.js` and `docs/look-sample-shots.js` are from a look he then dropped.
 
 ## Rules
-- Kieron sees every finished video before it goes out. Only when he says yes, turn `"approved": false` into `true` in its `script.json`.
+- Kieron gave standing approval on 1 Jan 2027 ("You do not need my permission just send it... just one a day"): once an episode passes every check below, turn
+  `"approved": false` into `true` in its `script.json` and queue it. Still send him each finished video with the day it goes out; if he objects, set it back to `false`.
+  An episode that fails a check or rests on a doubtful fact is not approved: tell him what is wrong.
 - One video a day at most, public at 18:00 UK (Kieron, 30 Dec 2026).
 - Check every fact against a good source and list it under `facts`. If a simplification would mislead, say it properly or leave it out.
 - For all ages, children and older people especially (Kieron, 31 Dec 2026: "too much math... too intellectual... dumb it down a little"): everyday words, one idea a line,
