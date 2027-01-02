@@ -22,5 +22,17 @@
    "youtube": "Scheduled on YouTube for 2027-01-01T18:00:00Z (private until then): https://www.youtube.com/watch?v=rN-m-wU_1nI"
   },
   "errors": {}
+ },
+ "003-can-count": {
+  "at": "2027-01-02T11:20:41+00:00",
+  "status": "posted",
+  "platforms": [
+   "youtube"
+  ],
+  "request_id": "084ef719ceb04c2fa7c4b7bc4f4b34d9",
+  "urls": {
+   "youtube": "Scheduled on YouTube for 2027-01-02T18:00:00Z (private until then): https://www.youtube.com/watch?v=5jcBUHFF_6o"
+  },
+  "errors": {}
  }
 }
